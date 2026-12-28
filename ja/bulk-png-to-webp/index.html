@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' blob: data:; style-src 'self'; connect-src 'none'; object-src 'none'; form-action 'none'">
+  
+  <title>PNGをWebPに一括変換 | SnapBatch</title>
+  <meta name="description" content="PNGの透明部分を保ちながらWebPに変換します。ブラウザ内で容量と画質を比較できます。">
+  <link rel="canonical" href="https://linyuanhuang905-wq.github.io/snapbatch/ja/bulk-png-to-webp/">
+  <meta property="og:title" content="PNGをWebPに一括変換 | SnapBatch">
+  <meta property="og:description" content="PNGの透明部分を保ちながらWebPに変換します。ブラウザ内で容量と画質を比較できます。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SnapBatch">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://linyuanhuang905-wq.github.io/snapbatch/assets/social.png">
+  <meta property="og:image:alt" content="SnapBatch">
+  <meta property="og:url" content="https://linyuanhuang905-wq.github.io/snapbatch/ja/bulk-png-to-webp/">
+  <link rel="alternate" hreflang="en" href="https://linyuanhuang905-wq.github.io/snapbatch/bulk-png-to-webp/">
+  <link rel="alternate" hreflang="es" href="https://linyuanhuang905-wq.github.io/snapbatch/es/bulk-png-to-webp/">
+  <link rel="alternate" hreflang="fr" href="https://linyuanhuang905-wq.github.io/snapbatch/fr/bulk-png-to-webp/">
+  <link rel="alternate" hreflang="de" href="https://linyuanhuang905-wq.github.io/snapbatch/de/bulk-png-to-webp/">
+  <link rel="alternate" hreflang="ja" href="https://linyuanhuang905-wq.github.io/snapbatch/ja/bulk-png-to-webp/">
+  <link rel="alternate" hreflang="x-default" href="https://linyuanhuang905-wq.github.io/snapbatch/bulk-png-to-webp/">
+  <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/app.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SnapBatch — PNGをWebPに一括変換","description":"PNGの透明部分を保ちながらWebPに変換します。ブラウザ内で容量と画質を比較できます。","url":"https://linyuanhuang905-wq.github.io/snapbatch/ja/bulk-png-to-webp/","inLanguage":"ja","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ja","mainEntity":[{"@type":"Question","name":"透明な背景を維持できますか？","acceptedAnswer":{"@type":"Answer","text":"元のサイズを選ぶと透明部分が保たれます。白い余白を付けると背景は白くなります。"}},{"@type":"Question","name":"容量を減らすには？","acceptedAnswer":{"@type":"Answer","text":"画質を下げるか、容量の上限を指定します。細い線はプレビューで確認してください。"}},{"@type":"Question","name":"写真はどこで処理されますか？","acceptedAnswer":{"@type":"Answer","text":"すべてお使いのブラウザで処理します。画像やファイル名は端末の外に送信されません。ページの読み込み後はオフラインでも使えます。"}},{"@type":"Question","name":"結果を保存するには？","acceptedAnswer":{"@type":"Answer","text":"サムネイルを選んで1枚ずつ保存するか、ZIPで一括ダウンロードできます。元の画像は変更されません。"}}]}</script>
+  <script defer src="../../assets/jszip.min.js"></script>
+  <script defer src="../../assets/processor.js"></script>
+  <script defer src="../../assets/samples.js"></script>
+  <script defer src="../../assets/app.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a class="brand" href="../../ja/"><img width="34" height="34" src="../../assets/icon.svg" alt="">SnapBatch</a>
+    <nav><a href="#directory">ツール一覧</a><a href="#faq">よくある質問</a></nav>
+    <span class="private"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3 4 6v5q0 7 8 10 8-3 8-10V6z M8.5 12l2.5 2.5 4.5-5"/></svg>端末内で処理</span>
+    <details class="language"><summary aria-label="言語"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M3 12h18 M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18"/></svg>日本語<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><a hreflang="en" lang="en" href="../../bulk-png-to-webp/">English</a><a hreflang="es" lang="es" href="../../es/bulk-png-to-webp/">Español</a><a hreflang="fr" lang="fr" href="../../fr/bulk-png-to-webp/">Français</a><a hreflang="de" lang="de" href="../../de/bulk-png-to-webp/">Deutsch</a><a hreflang="ja" lang="ja" href="../../ja/bulk-png-to-webp/">日本語</a></div></details>
+  </div></header>
+  <main class="wrap">
+    <div class="intro"><h1>PNGをWebPに一括変換</h1><p>PNGの透明部分を保ちながらWebPに変換します。ブラウザ内で容量と画質を比較できます。</p></div>
+    <div id="studio" class="studio" data-sizes='{"Shopify":[2048,2048],"Amazon":[1500,1500],"Etsy":[2000,2000],"Instagram":[1080,1350],"eBay":[1600,1600]}' data-preset='{"mark":"none","resize":"original","width":2048,"height":2048,"fit":"cover","format":"webp","quality":90,"enableLimit":false,"limit":200,"rename":false,"prefix":"SKU_"}' data-ui="{&quot;studio&quot;:&quot;スタジオ&quot;,&quot;tools&quot;:&quot;ツール一覧&quot;,&quot;faq&quot;:&quot;よくある質問&quot;,&quot;local&quot;:&quot;端末内で処理&quot;,&quot;lang&quot;:&quot;言語&quot;,&quot;drop&quot;:&quot;ここに画像をドロップ&quot;,&quot;support&quot;:&quot;JPG・PNG・WebP に対応（複数可）&quot;,&quot;choose&quot;:&quot;画像を選択&quot;,&quot;folder&quot;:&quot;フォルダを追加&quot;,&quot;sample&quot;:&quot;サンプル写真3枚で試す&quot;,&quot;queue&quot;:&quot;画像&quot;,&quot;empty&quot;:&quot;追加した画像がここに表示されます&quot;,&quot;clear&quot;:&quot;すべて削除&quot;,&quot;remove&quot;:&quot;削除&quot;,&quot;add&quot;:&quot;画像を追加&quot;,&quot;before&quot;:&quot;変更前&quot;,&quot;after&quot;:&quot;変更後&quot;,&quot;save&quot;:&quot;画像を保存&quot;,&quot;settings&quot;:&quot;書き出し設定&quot;,&quot;reset&quot;:&quot;リセット&quot;,&quot;resize&quot;:&quot;サイズ変更&quot;,&quot;original&quot;:&quot;元のサイズ&quot;,&quot;custom&quot;:&quot;カスタム&quot;,&quot;width&quot;:&quot;幅&quot;,&quot;height&quot;:&quot;高さ&quot;,&quot;fit&quot;:&quot;調整方法&quot;,&quot;cover&quot;:&quot;中央で切り抜き&quot;,&quot;contain&quot;:&quot;白い余白を追加&quot;,&quot;widthOnly&quot;:&quot;幅のみ指定&quot;,&quot;watermark&quot;:&quot;透かし&quot;,&quot;none&quot;:&quot;なし&quot;,&quot;tile&quot;:&quot;斜めに繰り返す&quot;,&quot;single&quot;:&quot;文字を1か所に配置&quot;,&quot;logo&quot;:&quot;PNGロゴ&quot;,&quot;text&quot;:&quot;透かし文字&quot;,&quot;color&quot;:&quot;文字色&quot;,&quot;position&quot;:&quot;配置&quot;,&quot;size&quot;:&quot;大きさ&quot;,&quot;opacity&quot;:&quot;不透明度&quot;,&quot;format&quot;:&quot;形式と画質&quot;,&quot;quality&quot;:&quot;画質&quot;,&quot;limit&quot;:&quot;容量の上限&quot;,&quot;unit&quot;:&quot;KB&quot;,&quot;lossless&quot;:&quot;PNGは可逆圧縮です。画質と容量の指定はJPGとWebPで使えます。&quot;,&quot;rename&quot;:&quot;一括リネーム&quot;,&quot;keep&quot;:&quot;名前を維持&quot;,&quot;number&quot;:&quot;連番を付ける&quot;,&quot;prefix&quot;:&quot;接頭辞&quot;,&quot;start&quot;:&quot;開始番号&quot;,&quot;zip&quot;:&quot;ZIPを保存&quot;,&quot;wait&quot;:&quot;処理中…&quot;,&quot;fail&quot;:&quot;処理できません。小さい画像または別の形式をお試しください。&quot;,&quot;bad&quot;:&quot;設定を確認してください。最大16,384px、5,000万画素です。&quot;,&quot;needsLogo&quot;:&quot;PNGロゴを選択してください。&quot;,&quot;skipped&quot;:&quot;スキップした画像&quot;,&quot;over&quot;:&quot;上限を超えました。幅を小さくするか上限を上げてください。&quot;,&quot;related&quot;:&quot;関連ツール&quot;,&quot;more&quot;:&quot;その他のツール&quot;,&quot;privacy&quot;:&quot;プライバシー&quot;,&quot;terms&quot;:&quot;利用規約&quot;,&quot;about&quot;:&quot;サービス紹介&quot;}">
+    <div class="workspace card" id="workspace">
+      <input hidden id="files" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+      <input hidden id="folder" type="file" accept="image/png,image/jpeg,image/webp" webkitdirectory multiple>
+      <div class="drop" id="drop">
+        <div class="prints" aria-hidden="true"><img alt=""><img alt=""><img alt=""></div>
+        <h2>ここに画像をドロップ</h2><p>JPG・PNG・WebP に対応（複数可）</p>
+        <div class="buttons">
+          <button id="choose" class="primary"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5q0 2 2 2h12q2 0 2-2v-5"/></svg>画像を選択</button>
+          <button id="pickFolder"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M3 7V5q0-1 1-1h5l2 3h9q1 0 1 2v9q0 2-2 2H5q-2 0-2-2zM3 10h18"/></svg>フォルダを追加</button>
+        </div>
+        <button id="sample" class="plain sample"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M10 5q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8ZM18 2v6m-3-3h6"/></svg>サンプル写真3枚で試す</button>
+      </div>
+      <div id="preview" hidden>
+        <div class="toolbar">
+          <div class="toggle">
+            <button aria-pressed="false" id="before">変更前</button>
+            <button aria-pressed="true" id="after">変更後</button>
+          </div>
+          <button class="compact" id="save"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 17v2q0 2 2 2h12q2 0 2-2v-2"/></svg>画像を保存</button>
+        </div>
+        <div class="stage">
+          <canvas id="canvas" aria-label="変更後"></canvas>
+          <span role="status" id="notice" hidden></span>
+        </div>
+        <div class="meta"><span id="filename"></span><span id="metrics"></span></div>
+      </div>
+      <div class="queue">
+        <div class="queueTitle"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4h12q2 0 2 2v11q0 2-2 2H7q-2 0-2-2V6q0-2 2-2ZM2 8v11q0 3 3 3h11 M5 16l5-5 4 4 3-3 4 4M16 8a1 1 0 1 0 .01 0"/></svg><strong>画像</strong><span id="count">0</span>
+          <button hidden id="add" class="plain" title="画像を追加"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>画像を追加</button>
+          <button hidden id="moreFolder" class="plain" aria-label="フォルダを追加" title="フォルダを追加"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M3 7V5q0-1 1-1h5l2 3h9q1 0 1 2v9q0 2-2 2H5q-2 0-2-2zM3 10h18"/></svg></button>
+          <button hidden id="clear" class="plain">すべて削除</button>
+        </div>
+        <p id="empty">追加した画像がここに表示されます</p><div id="thumbs" hidden></div>
+      </div>
+    </div>
+    <aside class="card settings">
+      <div class="settingsTitle"><h2>書き出し設定</h2><button class="plain" id="reset"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 5v5h5 M4 10a8 8 0 1 1 .7 6"/></svg>リセット</button></div>
+      <fieldset id="controls">
+        <details class="panel" name="settings" >
+    <summary><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6 M14 10l7-7M3 21l7-7"/></svg><span>サイズ変更</span><small id="resizeValue"></small><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="fields"><select id="resize" aria-label="サイズ変更">
+          <option value="original">元のサイズ</option><option value="Shopify">Shopify · 2048 × 2048</option><option value="Amazon">Amazon · 1500 × 1500</option><option value="Etsy">Etsy · 2000 × 2000</option><option value="Instagram">Instagram · 1080 × 1350</option><option value="eBay">eBay · 1600 × 1600</option><option value="custom">カスタム</option>
+          </select>
+          <div class="pair" id="dimensions" hidden><label>幅 (px)<input type="number" id="width" min="1" max="16384" value="" required></label><label>高さ (px)<input type="number" id="height" min="1" max="16384" value="" required></label></div>
+          <select id="fit" aria-label="調整方法"><option value="cover">中央で切り抜き</option><option value="contain">白い余白を追加</option><option value="width">幅のみ指定</option></select></div>
+  </details>
+        <details class="panel" name="settings" >
+    <summary><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 17v-2q0-2 3-2h3v-2q0-1-1-3a3.5 3.5 0 1 1 6 0q-1 2-1 3v2h3q3 0 3 2v2zM5 21h14"/></svg><span>透かし</span><small id="watermarkValue"></small><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="fields"><select id="mark" aria-label="透かし"><option value="none">なし</option><option value="tile">斜めに繰り返す</option><option value="single">文字を1か所に配置</option><option value="logo">PNGロゴ</option></select>
+          <div id="markText" class="pair"><input id="text" aria-label="透かし文字" placeholder="透かし文字" maxlength="90" required><input type="color" id="color" aria-label="文字色"></div>
+          <label id="logoUpload">PNGロゴ<input id="logo" type="file" accept="image/png"></label>
+          <div class="position" id="position"><span>配置</span>
+            <div class="grid"><input type="radio" name="position" value="0" aria-label="配置 1"><input type="radio" name="position" value="1" aria-label="配置 2"><input type="radio" name="position" value="2" aria-label="配置 3"><input type="radio" name="position" value="3" aria-label="配置 4"><input type="radio" name="position" value="4" aria-label="配置 5"><input type="radio" name="position" value="5" aria-label="配置 6"><input type="radio" name="position" value="6" aria-label="配置 7"><input type="radio" name="position" value="7" aria-label="配置 8"><input type="radio" name="position" value="8" aria-label="配置 9"></div>
+          </div>
+          <div id="appearance"><label class="range">大きさ<output for="size"></output>
+    <input type="range" id="size" min="1" max="40" value="7"></label><label class="range">不透明度<output for="opacity"></output>
+    <input type="range" id="opacity" min="5" max="100" value="45"></label></div></div>
+  </details>
+        <details class="panel" name="settings" open>
+    <summary><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 7h3m4 0h9M4 17h9m4 0h3M11 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0"/></svg><span>形式と画質</span><small id="formatValue"></small><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="fields"><div class="formats"><label><input type="radio" name="format" value="jpg"><span>JPG</span></label><label><input type="radio" name="format" value="png"><span>PNG</span></label><label><input type="radio" name="format" value="webp"><span>WebP</span></label></div>
+          <p id="lossless" hidden>PNGは可逆圧縮です。画質と容量の指定はJPGとWebPで使えます。</p>
+          <label class="range">画質<output for="quality"></output>
+    <input type="range" id="quality" min="1" max="100" value="90"></label>
+          <div class="limitRow"><label><input id="enableLimit" type="checkbox">容量の上限</label><div><input type="number" id="limit" min="1" max="999999" value="" required><label for="limit">KB</label></div></div></div>
+  </details>
+        <details class="panel" name="settings" >
+    <summary><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M20.5 6.5 8 19l-5 1 1-5L16.5 2.5q1-1 2 0l2 2q1 1 0 2ZM14 5l4 4M13 20h8"/></svg><span>一括リネーム</span><small id="renameValue"></small><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="fields"><label><input type="checkbox" id="rename">連番を付ける</label>
+          <div id="naming" class="pair"><label>接頭辞<input id="prefix" maxlength="80"></label><label>開始番号<input type="number" id="start" min="0" max="99999999" value="1" required></label></div></div>
+  </details>
+      </fieldset>
+      <div class="actions"><button id="zip" class="primary" disabled><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 17v2q0 2 2 2h12q2 0 2-2v-2"/></svg><span>ZIPを保存</span></button></div>
+    </aside>
+    <p id="status" role="status" hidden></p>
+  </div>
+    <section id="directory"><h2>関連ツール</h2>
+    <div class="related"><a href="../../ja/bulk-watermark-photos/">写真に透かしを一括追加<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="../../ja/compress-image-to-200kb/">画像を200KB以下に圧縮<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="../../ja/shopify-image-resizer/">Shopifyの商品画像を一括リサイズ<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="../../#directory">ツール一覧 · English <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+  </section>
+    <section id="faq"><h2>WebPへの変換方法</h2>
+      <details><summary>透明な背景を維持できますか？<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>元のサイズを選ぶと透明部分が保たれます。白い余白を付けると背景は白くなります。</p></details>
+<details><summary>容量を減らすには？<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>画質を下げるか、容量の上限を指定します。細い線はプレビューで確認してください。</p></details>
+<details><summary>写真はどこで処理されますか？<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>すべてお使いのブラウザで処理します。画像やファイル名は端末の外に送信されません。ページの読み込み後はオフラインでも使えます。</p></details>
+<details><summary>結果を保存するには？<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>サムネイルを選んで1枚ずつ保存するか、ZIPで一括ダウンロードできます。元の画像は変更されません。</p></details>
+    </section>
+    <!-- MONETIZATION_SLOT: adsense/affiliate -->
+  <section class="recommend"><h2>その他のツール</h2><div><article data-partner="Cloudflare"><strong>Cloudflare</strong><p>作品集を公開</p></article><article data-partner="Shopify"><strong>Shopify</strong><p>ストアを開設</p></article><article data-partner="Canva"><strong>Canva</strong><p>SNS投稿を作成</p></article></div></section>
+  </main>
+  <footer class="wrap">© SnapBatch <a href="../../about/">サービス紹介</a><a href="../../privacy/">プライバシー</a><a href="../../terms/">利用規約</a></footer>
+</body></html>

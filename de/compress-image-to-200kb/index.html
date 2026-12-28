@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' blob: data:; style-src 'self'; connect-src 'none'; object-src 'none'; form-action 'none'">
+  
+  <title>Bilder auf unter 200 KB verkleinern | SnapBatch</title>
+  <meta name="description" content="Komprimiere JPG- oder WebP-Dateien ohne Upload. Prüfe vor dem Download die tatsächliche Größe jedes einzelnen Bildes.">
+  <link rel="canonical" href="https://linyuanhuang905-wq.github.io/snapbatch/de/compress-image-to-200kb/">
+  <meta property="og:title" content="Bilder auf unter 200 KB verkleinern | SnapBatch">
+  <meta property="og:description" content="Komprimiere JPG- oder WebP-Dateien ohne Upload. Prüfe vor dem Download die tatsächliche Größe jedes einzelnen Bildes.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SnapBatch">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:image" content="https://linyuanhuang905-wq.github.io/snapbatch/assets/social.png">
+  <meta property="og:image:alt" content="SnapBatch">
+  <meta property="og:url" content="https://linyuanhuang905-wq.github.io/snapbatch/de/compress-image-to-200kb/">
+  <link rel="alternate" hreflang="en" href="https://linyuanhuang905-wq.github.io/snapbatch/compress-image-to-200kb/">
+  <link rel="alternate" hreflang="es" href="https://linyuanhuang905-wq.github.io/snapbatch/es/compress-image-to-200kb/">
+  <link rel="alternate" hreflang="fr" href="https://linyuanhuang905-wq.github.io/snapbatch/fr/compress-image-to-200kb/">
+  <link rel="alternate" hreflang="de" href="https://linyuanhuang905-wq.github.io/snapbatch/de/compress-image-to-200kb/">
+  <link rel="alternate" hreflang="ja" href="https://linyuanhuang905-wq.github.io/snapbatch/ja/compress-image-to-200kb/">
+  <link rel="alternate" hreflang="x-default" href="https://linyuanhuang905-wq.github.io/snapbatch/compress-image-to-200kb/">
+  <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/app.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SnapBatch — Bilder auf unter 200 KB verkleinern","description":"Komprimiere JPG- oder WebP-Dateien ohne Upload. Prüfe vor dem Download die tatsächliche Größe jedes einzelnen Bildes.","url":"https://linyuanhuang905-wq.github.io/snapbatch/de/compress-image-to-200kb/","inLanguage":"de","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"de","mainEntity":[{"@type":"Question","name":"Gilt das Limit für das ZIP-Archiv?","acceptedAnswer":{"@type":"Answer","text":"Das Limit von 200.000 Byte gilt für jedes einzelne Bild."}},{"@type":"Question","name":"Was passiert bei zu großen Dateien?","acceptedAnswer":{"@type":"Answer","text":"Sie werden im ZIP ausgelassen. Verringere die Bildbreite und versuche es erneut."}},{"@type":"Question","name":"Wo werden die Fotos verarbeitet?","acceptedAnswer":{"@type":"Answer","text":"Direkt im Browser. Bilder und Dateinamen bleiben auf deinem Gerät. Sobald die Seite geladen ist, kannst du offline weiterarbeiten."}},{"@type":"Question","name":"Wie speichere ich die Ergebnisse?","acceptedAnswer":{"@type":"Answer","text":"Wähle ein Vorschaubild für den Einzel-Download oder lade alle Ergebnisse als ZIP herunter. Deine Originale bleiben erhalten."}}]}</script>
+  <script defer src="../../assets/jszip.min.js"></script>
+  <script defer src="../../assets/processor.js"></script>
+  <script defer src="../../assets/samples.js"></script>
+  <script defer src="../../assets/app.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a class="brand" href="../../de/"><img width="34" height="34" src="../../assets/icon.svg" alt="">SnapBatch</a>
+    <nav><a href="#directory">Werkzeuge</a><a href="#faq">Fragen</a></nav>
+    <span class="private"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3 4 6v5q0 7 8 10 8-3 8-10V6z M8.5 12l2.5 2.5 4.5-5"/></svg>Lokal verarbeitet</span>
+    <details class="language"><summary aria-label="Sprache"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M3 12h18 M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18"/></svg>Deutsch<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><a hreflang="en" lang="en" href="../../compress-image-to-200kb/">English</a><a hreflang="es" lang="es" href="../../es/compress-image-to-200kb/">Español</a><a hreflang="fr" lang="fr" href="../../fr/compress-image-to-200kb/">Français</a><a hreflang="de" lang="de" href="../../de/compress-image-to-200kb/">Deutsch</a><a hreflang="ja" lang="ja" href="../../ja/compress-image-to-200kb/">日本語</a></div></details>
+  </div></header>
+  <main class="wrap">
+    <div class="intro"><h1>Bilder auf unter 200 KB verkleinern</h1><p>Komprimiere JPG- oder WebP-Dateien ohne Upload. Prüfe vor dem Download die tatsächliche Größe jedes einzelnen Bildes.</p></div>
+    <div id="studio" class="studio" data-sizes='{"Shopify":[2048,2048],"Amazon":[1500,1500],"Etsy":[2000,2000],"Instagram":[1080,1350],"eBay":[1600,1600]}' data-preset='{"mark":"none","resize":"original","width":2048,"height":2048,"fit":"cover","format":"jpg","quality":90,"enableLimit":true,"limit":200,"rename":false,"prefix":"SKU_"}' data-ui="{&quot;studio&quot;:&quot;Studio&quot;,&quot;tools&quot;:&quot;Werkzeuge&quot;,&quot;faq&quot;:&quot;Fragen&quot;,&quot;local&quot;:&quot;Lokal verarbeitet&quot;,&quot;lang&quot;:&quot;Sprache&quot;,&quot;drop&quot;:&quot;Bilder hier ablegen&quot;,&quot;support&quot;:&quot;JPG, PNG oder WebP · Mehrfachauswahl&quot;,&quot;choose&quot;:&quot;Bilder auswählen&quot;,&quot;folder&quot;:&quot;Ordner wählen&quot;,&quot;sample&quot;:&quot;3 Beispielfotos testen&quot;,&quot;queue&quot;:&quot;Bilder&quot;,&quot;empty&quot;:&quot;Deine Bilder erscheinen hier&quot;,&quot;clear&quot;:&quot;Alle entfernen&quot;,&quot;remove&quot;:&quot;Entfernen&quot;,&quot;add&quot;:&quot;Hinzufügen&quot;,&quot;before&quot;:&quot;Vorher&quot;,&quot;after&quot;:&quot;Nachher&quot;,&quot;save&quot;:&quot;Bild speichern&quot;,&quot;settings&quot;:&quot;Exporteinstellungen&quot;,&quot;reset&quot;:&quot;Zurücksetzen&quot;,&quot;resize&quot;:&quot;Bildgröße&quot;,&quot;original&quot;:&quot;Original&quot;,&quot;custom&quot;:&quot;Eigene Maße&quot;,&quot;width&quot;:&quot;Breite&quot;,&quot;height&quot;:&quot;Höhe&quot;,&quot;fit&quot;:&quot;Anpassung&quot;,&quot;cover&quot;:&quot;Mittig zuschneiden&quot;,&quot;contain&quot;:&quot;Mit weißen Rändern&quot;,&quot;widthOnly&quot;:&quot;Nur Breite&quot;,&quot;watermark&quot;:&quot;Wasserzeichen&quot;,&quot;none&quot;:&quot;Keins&quot;,&quot;tile&quot;:&quot;Diagonaler Text&quot;,&quot;single&quot;:&quot;Einzelner Text&quot;,&quot;logo&quot;:&quot;PNG-Logo&quot;,&quot;text&quot;:&quot;Wasserzeichentext&quot;,&quot;color&quot;:&quot;Textfarbe&quot;,&quot;position&quot;:&quot;Position&quot;,&quot;size&quot;:&quot;Größe&quot;,&quot;opacity&quot;:&quot;Deckkraft&quot;,&quot;format&quot;:&quot;Format und Qualität&quot;,&quot;quality&quot;:&quot;Qualität&quot;,&quot;limit&quot;:&quot;Max. Dateigröße&quot;,&quot;unit&quot;:&quot;KB&quot;,&quot;lossless&quot;:&quot;Verlustfreies PNG · Qualität und Limit nur für JPG und WebP.&quot;,&quot;rename&quot;:&quot;Umbenennen&quot;,&quot;keep&quot;:&quot;Beibehalten&quot;,&quot;number&quot;:&quot;Dateien nummerieren&quot;,&quot;prefix&quot;:&quot;Präfix&quot;,&quot;start&quot;:&quot;Startwert&quot;,&quot;zip&quot;:&quot;ZIP herunterladen&quot;,&quot;wait&quot;:&quot;Verarbeitung…&quot;,&quot;fail&quot;:&quot;Verarbeitung fehlgeschlagen. Versuche ein kleineres Bild oder ein anderes Format.&quot;,&quot;bad&quot;:&quot;Einstellungen prüfen. Positive Maße bis 16.384 px und 50 MP.&quot;,&quot;needsLogo&quot;:&quot;Wähle zuerst ein PNG-Logo.&quot;,&quot;skipped&quot;:&quot;Übersprungene Dateien&quot;,&quot;over&quot;:&quot;Limit überschritten. Breite verringern oder Limit erhöhen.&quot;,&quot;related&quot;:&quot;Ähnliche Werkzeuge&quot;,&quot;more&quot;:&quot;Weitere Werkzeuge&quot;,&quot;privacy&quot;:&quot;Datenschutz&quot;,&quot;terms&quot;:&quot;Bedingungen&quot;,&quot;about&quot;:&quot;Über uns&quot;}">
+    <div class="workspace card" id="workspace">
+      <input hidden id="files" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+      <input hidden id="folder" type="file" accept="image/png,image/jpeg,image/webp" webkitdirectory multiple>
+      <div class="drop" id="drop">
+        <div class="prints" aria-hidden="true"><img alt=""><img alt=""><img alt=""></div>
+        <h2>Bilder hier ablegen</h2><p>JPG, PNG oder WebP · Mehrfachauswahl</p>
+        <div class="buttons">
+          <button id="choose" class="primary"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5q0 2 2 2h12q2 0 2-2v-5"/></svg>Bilder auswählen</button>
+          <button id="pickFolder"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M3 7V5q0-1 1-1h5l2 3h9q1 0 1 2v9q0 2-2 2H5q-2 0-2-2zM3 10h18"/></svg>Ordner wählen</button>
+        </div>
+        <button id="sample" class="plain sample"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M10 5q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8ZM18 2v6m-3-3h6"/></svg>3 Beispielfotos testen</button>
+      </div>
+      <div id="preview" hidden>
+        <div class="toolbar">
+          <div class="toggle">
+            <button aria-pressed="false" id="before">Vorher</button>
+            <button aria-pressed="true" id="after">Nachher</button>
+          </div>
+          <button class="compact" id="save"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 17v2q0 2 2 2h12q2 0 2-2v-2"/></svg>Bild speichern</button>
+        </div>
+        <div class="stage">
+          <canvas id="canvas" aria-label="Nachher"></canvas>
+          <span role="status" id="notice" hidden></span>
+        </div>
+        <div class="meta"><span id="filename"></span><span id="metrics"></span></div>
+      </div>
+      <div class="queue">
+        <div class="queueTitle"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4h12q2 0 2 2v11q0 2-2 2H7q-2 0-2-2V6q0-2 2-2ZM2 8v11q0 3 3 3h11 M5 16l5-5 4 4 3-3 4 4M16 8a1 1 0 1 0 .01 0"/></svg><strong>Bilder</strong><span id="count">0</span>
+          <button hidden id="add" class="plain" title="Hinzufügen"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>Hinzufügen</button>
+          <button hidden id="moreFolder" class="plain" aria-label="Ordner wählen" title="Ordner wählen"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M3 7V5q0-1 1-1h5l2 3h9q1 0 1 2v9q0 2-2 2H5q-2 0-2-2zM3 10h18"/></svg></button>
+          <button hidden id="clear" class="plain">Alle entfernen</button>
+        </div>
+        <p id="empty">Deine Bilder erscheinen hier</p><div id="thumbs" hidden></div>
+      </div>
+    </div>
+    <aside class="card settings">
+      <div class="settingsTitle"><h2>Exporteinstellungen</h2><button class="plain" id="reset"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 5v5h5 M4 10a8 8 0 1 1 .7 6"/></svg>Zurücksetzen</button></div>
+      <fieldset id="controls">
+        <details class="panel" name="settings" >
+    <summary><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6 M14 10l7-7M3 21l7-7"/></svg><span>Bildgröße</span><small id="resizeValue"></small><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="fields"><select id="resize" aria-label="Bildgröße">
+          <option value="original">Original</option><option value="Shopify">Shopify · 2048 × 2048</option><option value="Amazon">Amazon · 1500 × 1500</option><option value="Etsy">Etsy · 2000 × 2000</option><option value="Instagram">Instagram · 1080 × 1350</option><option value="eBay">eBay · 1600 × 1600</option><option value="custom">Eigene Maße</option>
+          </select>
+          <div class="pair" id="dimensions" hidden><label>Breite (px)<input type="number" id="width" min="1" max="16384" value="" required></label><label>Höhe (px)<input type="number" id="height" min="1" max="16384" value="" required></label></div>
+          <select id="fit" aria-label="Anpassung"><option value="cover">Mittig zuschneiden</option><option value="contain">Mit weißen Rändern</option><option value="width">Nur Breite</option></select></div>
+  </details>
+        <details class="panel" name="settings" >
+    <summary><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 17v-2q0-2 3-2h3v-2q0-1-1-3a3.5 3.5 0 1 1 6 0q-1 2-1 3v2h3q3 0 3 2v2zM5 21h14"/></svg><span>Wasserzeichen</span><small id="watermarkValue"></small><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="fields"><select id="mark" aria-label="Wasserzeichen"><option value="none">Keins</option><option value="tile">Diagonaler Text</option><option value="single">Einzelner Text</option><option value="logo">PNG-Logo</option></select>
+          <div id="markText" class="pair"><input id="text" aria-label="Wasserzeichentext" placeholder="Wasserzeichentext" maxlength="90" required><input type="color" id="color" aria-label="Textfarbe"></div>
+          <label id="logoUpload">PNG-Logo<input id="logo" type="file" accept="image/png"></label>
+          <div class="position" id="position"><span>Position</span>
+            <div class="grid"><input type="radio" name="position" value="0" aria-label="Position 1"><input type="radio" name="position" value="1" aria-label="Position 2"><input type="radio" name="position" value="2" aria-label="Position 3"><input type="radio" name="position" value="3" aria-label="Position 4"><input type="radio" name="position" value="4" aria-label="Position 5"><input type="radio" name="position" value="5" aria-label="Position 6"><input type="radio" name="position" value="6" aria-label="Position 7"><input type="radio" name="position" value="7" aria-label="Position 8"><input type="radio" name="position" value="8" aria-label="Position 9"></div>
+          </div>
+          <div id="appearance"><label class="range">Größe<output for="size"></output>
+    <input type="range" id="size" min="1" max="40" value="7"></label><label class="range">Deckkraft<output for="opacity"></output>
+    <input type="range" id="opacity" min="5" max="100" value="45"></label></div></div>
+  </details>
+        <details class="panel" name="settings" open>
+    <summary><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 7h3m4 0h9M4 17h9m4 0h3M11 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0"/></svg><span>Format und Qualität</span><small id="formatValue"></small><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="fields"><div class="formats"><label><input type="radio" name="format" value="jpg"><span>JPG</span></label><label><input type="radio" name="format" value="png"><span>PNG</span></label><label><input type="radio" name="format" value="webp"><span>WebP</span></label></div>
+          <p id="lossless" hidden>Verlustfreies PNG · Qualität und Limit nur für JPG und WebP.</p>
+          <label class="range">Qualität<output for="quality"></output>
+    <input type="range" id="quality" min="1" max="100" value="90"></label>
+          <div class="limitRow"><label><input id="enableLimit" type="checkbox">Max. Dateigröße</label><div><input type="number" id="limit" min="1" max="999999" value="" required><label for="limit">KB</label></div></div></div>
+  </details>
+        <details class="panel" name="settings" >
+    <summary><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M20.5 6.5 8 19l-5 1 1-5L16.5 2.5q1-1 2 0l2 2q1 1 0 2ZM14 5l4 4M13 20h8"/></svg><span>Umbenennen</span><small id="renameValue"></small><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="fields"><label><input type="checkbox" id="rename">Dateien nummerieren</label>
+          <div id="naming" class="pair"><label>Präfix<input id="prefix" maxlength="80"></label><label>Startwert<input type="number" id="start" min="0" max="99999999" value="1" required></label></div></div>
+  </details>
+      </fieldset>
+      <div class="actions"><button id="zip" class="primary" disabled><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 17v2q0 2 2 2h12q2 0 2-2v-2"/></svg><span>ZIP herunterladen</span></button></div>
+    </aside>
+    <p id="status" role="status" hidden></p>
+  </div>
+    <section id="directory"><h2>Ähnliche Werkzeuge</h2>
+    <div class="related"><a href="../../de/bulk-watermark-photos/">Wasserzeichen für mehrere Fotos<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="../../de/bulk-png-to-webp/">PNG in WebP umwandeln<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="../../de/shopify-image-resizer/">Produktbilder für Shopify anpassen<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="../../#directory">Werkzeuge · English <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+  </section>
+    <section id="faq"><h2>So funktioniert das Limit von 200 KB</h2>
+      <details><summary>Gilt das Limit für das ZIP-Archiv?<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>Das Limit von 200.000 Byte gilt für jedes einzelne Bild.</p></details>
+<details><summary>Was passiert bei zu großen Dateien?<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>Sie werden im ZIP ausgelassen. Verringere die Bildbreite und versuche es erneut.</p></details>
+<details><summary>Wo werden die Fotos verarbeitet?<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>Direkt im Browser. Bilder und Dateinamen bleiben auf deinem Gerät. Sobald die Seite geladen ist, kannst du offline weiterarbeiten.</p></details>
+<details><summary>Wie speichere ich die Ergebnisse?<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>Wähle ein Vorschaubild für den Einzel-Download oder lade alle Ergebnisse als ZIP herunter. Deine Originale bleiben erhalten.</p></details>
+    </section>
+    <!-- MONETIZATION_SLOT: adsense/affiliate -->
+  <section class="recommend"><h2>Weitere Werkzeuge</h2><div><article data-partner="Cloudflare"><strong>Cloudflare</strong><p>Portfolio hosten</p></article><article data-partner="Shopify"><strong>Shopify</strong><p>Shop erstellen</p></article><article data-partner="Canva"><strong>Canva</strong><p>Beiträge gestalten</p></article></div></section>
+  </main>
+  <footer class="wrap">© SnapBatch <a href="../../about/">Über uns</a><a href="../../privacy/">Datenschutz</a><a href="../../terms/">Bedingungen</a></footer>
+</body></html>

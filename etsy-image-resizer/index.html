@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' blob: data:; style-src 'self'; connect-src 'none'; object-src 'none'; form-action 'none'">
+  
+  <title>Etsy Image Resizer — 2000 × 2000 in Bulk | SnapBatch</title>
+  <meta name="description" content="Turn Etsy listing photos into 2000 × 2000 squares. Preview the center crop and keep product details clear across your shop.">
+  <link rel="canonical" href="https://linyuanhuang905-wq.github.io/snapbatch/etsy-image-resizer/">
+  <meta property="og:title" content="Etsy Image Resizer — 2000 × 2000 in Bulk | SnapBatch">
+  <meta property="og:description" content="Turn Etsy listing photos into 2000 × 2000 squares. Preview the center crop and keep product details clear across your shop.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SnapBatch">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://linyuanhuang905-wq.github.io/snapbatch/assets/social.png">
+  <meta property="og:image:alt" content="SnapBatch">
+  <meta property="og:url" content="https://linyuanhuang905-wq.github.io/snapbatch/etsy-image-resizer/">
+  
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SnapBatch — Bulk resize listing photos for Etsy","description":"Turn Etsy listing photos into 2000 × 2000 squares. Preview the center crop and keep product details clear across your shop.","url":"https://linyuanhuang905-wq.github.io/snapbatch/etsy-image-resizer/","inLanguage":"en","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What size does the Etsy preset export?","acceptedAnswer":{"@type":"Answer","text":"It creates a 2000 × 2000 pixel square. Choose Custom to enter other dimensions."}},{"@type":"Question","name":"Will my handmade details stay visible?","acceptedAnswer":{"@type":"Answer","text":"Keep small pieces and decorative edges near the center for Cover. Switch to Contain when a border or ribbon touches the edge."}},{"@type":"Question","name":"How do I keep the whole subject?","acceptedAnswer":{"@type":"Answer","text":"Contain centers the original in the frame and fills the remaining space with white. Cover crops evenly from opposite edges. Width only preserves the aspect ratio."}},{"@type":"Question","name":"Can I resize an entire Etsy collection?","acceptedAnswer":{"@type":"Answer","text":"Yes. Select multiple photos or a folder, check the framing for each thumbnail, then use Download ZIP to save all results at once."}}]}</script>
+  <script defer src="../assets/jszip.min.js"></script>
+  <script defer src="../assets/processor.js"></script>
+  <script defer src="../assets/samples.js"></script>
+  <script defer src="../assets/app.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a class="brand" href="../"><img width="34" height="34" src="../assets/icon.svg" alt="">SnapBatch</a>
+    <nav><a href="#directory">All tools</a><a href="#faq">FAQ</a></nav>
+    <span class="private"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3 4 6v5q0 7 8 10 8-3 8-10V6z M8.5 12l2.5 2.5 4.5-5"/></svg>Processed locally</span>
+    <details class="language"><summary aria-label="Language"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M3 12h18 M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18"/></svg>English<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><a hreflang="en" lang="en" href="../">English</a><a hreflang="es" lang="es" href="../es/">Español</a><a hreflang="fr" lang="fr" href="../fr/">Français</a><a hreflang="de" lang="de" href="../de/">Deutsch</a><a hreflang="ja" lang="ja" href="../ja/">日本語</a></div></details>
+  </div></header>
+  <main class="wrap">
+    <div class="intro"><h1>Bulk resize listing photos for Etsy</h1><p>Turn Etsy listing photos into 2000 × 2000 squares. Preview the center crop and keep product details clear across your shop.</p></div>
+    <div id="studio" class="studio" data-sizes='{"Shopify":[2048,2048],"Amazon":[1500,1500],"Etsy":[2000,2000],"Instagram":[1080,1350],"eBay":[1600,1600]}' data-preset='{"mark":"none","resize":"Etsy","width":2000,"height":2000,"fit":"cover","format":"jpg","quality":90,"enableLimit":false,"limit":200,"rename":false,"prefix":"SKU_"}' data-ui="{&quot;studio&quot;:&quot;Studio&quot;,&quot;tools&quot;:&quot;All tools&quot;,&quot;faq&quot;:&quot;FAQ&quot;,&quot;local&quot;:&quot;Processed locally&quot;,&quot;lang&quot;:&quot;Language&quot;,&quot;drop&quot;:&quot;Drop your images here&quot;,&quot;support&quot;:&quot;JPG, PNG or WebP · Multiple files supported&quot;,&quot;choose&quot;:&quot;Choose images&quot;,&quot;folder&quot;:&quot;Add folder&quot;,&quot;sample&quot;:&quot;Try 3 Sample Photos&quot;,&quot;queue&quot;:&quot;Images&quot;,&quot;empty&quot;:&quot;Your images will appear here&quot;,&quot;clear&quot;:&quot;Clear all&quot;,&quot;remove&quot;:&quot;Remove&quot;,&quot;add&quot;:&quot;Add images&quot;,&quot;before&quot;:&quot;Before&quot;,&quot;after&quot;:&quot;After&quot;,&quot;save&quot;:&quot;Download image&quot;,&quot;settings&quot;:&quot;Export settings&quot;,&quot;reset&quot;:&quot;Reset&quot;,&quot;resize&quot;:&quot;Resize&quot;,&quot;original&quot;:&quot;Original&quot;,&quot;custom&quot;:&quot;Custom&quot;,&quot;width&quot;:&quot;Width&quot;,&quot;height&quot;:&quot;Height&quot;,&quot;fit&quot;:&quot;Fit&quot;,&quot;cover&quot;:&quot;Cover · center crop&quot;,&quot;contain&quot;:&quot;Contain · white padding&quot;,&quot;widthOnly&quot;:&quot;Width only&quot;,&quot;watermark&quot;:&quot;Watermark&quot;,&quot;none&quot;:&quot;None&quot;,&quot;tile&quot;:&quot;Diagonal text&quot;,&quot;single&quot;:&quot;Single text&quot;,&quot;logo&quot;:&quot;PNG logo&quot;,&quot;text&quot;:&quot;Watermark text&quot;,&quot;color&quot;:&quot;Text color&quot;,&quot;position&quot;:&quot;Position&quot;,&quot;size&quot;:&quot;Size&quot;,&quot;opacity&quot;:&quot;Opacity&quot;,&quot;format&quot;:&quot;Format &amp; quality&quot;,&quot;quality&quot;:&quot;Quality&quot;,&quot;limit&quot;:&quot;Max file size&quot;,&quot;unit&quot;:&quot;KB&quot;,&quot;lossless&quot;:&quot;Lossless PNG · Quality and KB limits apply to JPG and WebP.&quot;,&quot;rename&quot;:&quot;Batch rename&quot;,&quot;keep&quot;:&quot;Keep names&quot;,&quot;number&quot;:&quot;Number files&quot;,&quot;prefix&quot;:&quot;Prefix&quot;,&quot;start&quot;:&quot;Start at&quot;,&quot;zip&quot;:&quot;Download ZIP&quot;,&quot;wait&quot;:&quot;Processing…&quot;,&quot;fail&quot;:&quot;Cannot read or encode this file. Try a smaller image or a different format.&quot;,&quot;bad&quot;:&quot;Check your settings. Use positive dimensions up to 16,384 px and 50 MP.&quot;,&quot;needsLogo&quot;:&quot;Choose a PNG logo first.&quot;,&quot;skipped&quot;:&quot;Skipped files&quot;,&quot;over&quot;:&quot;Over limit. Reduce the width or raise the file limit.&quot;,&quot;related&quot;:&quot;Related tools&quot;,&quot;more&quot;:&quot;More tools&quot;,&quot;privacy&quot;:&quot;Privacy&quot;,&quot;terms&quot;:&quot;Terms&quot;,&quot;about&quot;:&quot;About&quot;}">
+    <div class="workspace card" id="workspace">
+      <input hidden id="files" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+      <input hidden id="folder" type="file" accept="image/png,image/jpeg,image/webp" webkitdirectory multiple>
+      <div class="drop" id="drop">
+        <div class="prints" aria-hidden="true"><img alt=""><img alt=""><img alt=""></div>
+        <h2>Drop your images here</h2><p>JPG, PNG or WebP · Multiple files supported</p>
+        <div class="buttons">
+          <button id="choose" class="primary"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5q0 2 2 2h12q2 0 2-2v-5"/></svg>Choose images</button>
+          <button id="pickFolder"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M3 7V5q0-1 1-1h5l2 3h9q1 0 1 2v9q0 2-2 2H5q-2 0-2-2zM3 10h18"/></svg>Add folder</button>
+        </div>
+        <button id="sample" class="plain sample"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M10 5q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8ZM18 2v6m-3-3h6"/></svg>Try 3 Sample Photos</button>
+      </div>
+      <div id="preview" hidden>
+        <div class="toolbar">
+          <div class="toggle">
+            <button aria-pressed="false" id="before">Before</button>
+            <button aria-pressed="true" id="after">After</button>
+          </div>
+          <button class="compact" id="save"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 17v2q0 2 2 2h12q2 0 2-2v-2"/></svg>Download image</button>
+        </div>
+        <div class="stage">
+          <canvas id="canvas" aria-label="After"></canvas>
+          <span role="status" id="notice" hidden></span>
+        </div>
+        <div class="meta"><span id="filename"></span><span id="metrics"></span></div>
+      </div>
+      <div class="queue">
+        <div class="queueTitle"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4h12q2 0 2 2v11q0 2-2 2H7q-2 0-2-2V6q0-2 2-2ZM2 8v11q0 3 3 3h11 M5 16l5-5 4 4 3-3 4 4M16 8a1 1 0 1 0 .01 0"/></svg><strong>Images</strong><span id="count">0</span>
+          <button hidden id="add" class="plain" title="Add images"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>Add images</button>
+          <button hidden id="moreFolder" class="plain" aria-label="Add folder" title="Add folder"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M3 7V5q0-1 1-1h5l2 3h9q1 0 1 2v9q0 2-2 2H5q-2 0-2-2zM3 10h18"/></svg></button>
+          <button hidden id="clear" class="plain">Clear all</button>
+        </div>
+        <p id="empty">Your images will appear here</p><div id="thumbs" hidden></div>
+      </div>
+    </div>
+    <aside class="card settings">
+      <div class="settingsTitle"><h2>Export settings</h2><button class="plain" id="reset"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 5v5h5 M4 10a8 8 0 1 1 .7 6"/></svg>Reset</button></div>
+      <fieldset id="controls">
+        <details class="panel" name="settings" open>
+    <summary><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6 M14 10l7-7M3 21l7-7"/></svg><span>Resize</span><small id="resizeValue"></small><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="fields"><select id="resize" aria-label="Resize">
+          <option value="original">Original</option><option value="Shopify">Shopify · 2048 × 2048</option><option value="Amazon">Amazon · 1500 × 1500</option><option value="Etsy">Etsy · 2000 × 2000</option><option value="Instagram">Instagram · 1080 × 1350</option><option value="eBay">eBay · 1600 × 1600</option><option value="custom">Custom</option>
+          </select>
+          <div class="pair" id="dimensions" hidden><label>Width (px)<input type="number" id="width" min="1" max="16384" value="" required></label><label>Height (px)<input type="number" id="height" min="1" max="16384" value="" required></label></div>
+          <select id="fit" aria-label="Fit"><option value="cover">Cover · center crop</option><option value="contain">Contain · white padding</option><option value="width">Width only</option></select></div>
+  </details>
+        <details class="panel" name="settings" >
+    <summary><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 17v-2q0-2 3-2h3v-2q0-1-1-3a3.5 3.5 0 1 1 6 0q-1 2-1 3v2h3q3 0 3 2v2zM5 21h14"/></svg><span>Watermark</span><small id="watermarkValue"></small><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="fields"><select id="mark" aria-label="Watermark"><option value="none">None</option><option value="tile">Diagonal text</option><option value="single">Single text</option><option value="logo">PNG logo</option></select>
+          <div id="markText" class="pair"><input id="text" aria-label="Watermark text" placeholder="Watermark text" maxlength="90" required><input type="color" id="color" aria-label="Text color"></div>
+          <label id="logoUpload">PNG logo<input id="logo" type="file" accept="image/png"></label>
+          <div class="position" id="position"><span>Position</span>
+            <div class="grid"><input type="radio" name="position" value="0" aria-label="Position 1"><input type="radio" name="position" value="1" aria-label="Position 2"><input type="radio" name="position" value="2" aria-label="Position 3"><input type="radio" name="position" value="3" aria-label="Position 4"><input type="radio" name="position" value="4" aria-label="Position 5"><input type="radio" name="position" value="5" aria-label="Position 6"><input type="radio" name="position" value="6" aria-label="Position 7"><input type="radio" name="position" value="7" aria-label="Position 8"><input type="radio" name="position" value="8" aria-label="Position 9"></div>
+          </div>
+          <div id="appearance"><label class="range">Size<output for="size"></output>
+    <input type="range" id="size" min="1" max="40" value="7"></label><label class="range">Opacity<output for="opacity"></output>
+    <input type="range" id="opacity" min="5" max="100" value="45"></label></div></div>
+  </details>
+        <details class="panel" name="settings" >
+    <summary><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 7h3m4 0h9M4 17h9m4 0h3M11 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0"/></svg><span>Format &amp; quality</span><small id="formatValue"></small><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="fields"><div class="formats"><label><input type="radio" name="format" value="jpg"><span>JPG</span></label><label><input type="radio" name="format" value="png"><span>PNG</span></label><label><input type="radio" name="format" value="webp"><span>WebP</span></label></div>
+          <p id="lossless" hidden>Lossless PNG · Quality and KB limits apply to JPG and WebP.</p>
+          <label class="range">Quality<output for="quality"></output>
+    <input type="range" id="quality" min="1" max="100" value="90"></label>
+          <div class="limitRow"><label><input id="enableLimit" type="checkbox">Max file size</label><div><input type="number" id="limit" min="1" max="999999" value="" required><label for="limit">KB</label></div></div></div>
+  </details>
+        <details class="panel" name="settings" >
+    <summary><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M20.5 6.5 8 19l-5 1 1-5L16.5 2.5q1-1 2 0l2 2q1 1 0 2ZM14 5l4 4M13 20h8"/></svg><span>Batch rename</span><small id="renameValue"></small><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="fields"><label><input type="checkbox" id="rename">Number files</label>
+          <div id="naming" class="pair"><label>Prefix<input id="prefix" maxlength="80"></label><label>Start at<input type="number" id="start" min="0" max="99999999" value="1" required></label></div></div>
+  </details>
+      </fieldset>
+      <div class="actions"><button id="zip" class="primary" disabled><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 17v2q0 2 2 2h12q2 0 2-2v-2"/></svg><span>Download ZIP</span></button></div>
+    </aside>
+    <p id="status" role="status" hidden></p>
+  </div>
+    <section id="directory"><h2>Related tools</h2>
+    <div class="related"><a href="../shopify-image-resizer/">Bulk resize product photos for Shopify<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="../amazon-product-image-resizer/">Bulk resize product images for Amazon<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="../ebay-photo-resizer/">Bulk resize listing photos for eBay<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="../instagram-portrait-resizer/">Bulk resize portraits for Instagram<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="../bulk-watermark-photos/">Bulk watermark photos offline<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="../#directory">All tools · English <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+  </section>
+    <section id="faq"><h2>Preparing 2000 × 2000 photos for Etsy</h2>
+      <details><summary>What size does the Etsy preset export?<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>It creates a 2000 × 2000 pixel square. Choose Custom to enter other dimensions.</p></details>
+<details><summary>Will my handmade details stay visible?<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>Keep small pieces and decorative edges near the center for Cover. Switch to Contain when a border or ribbon touches the edge.</p></details>
+<details><summary>How do I keep the whole subject?<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>Contain centers the original in the frame and fills the remaining space with white. Cover crops evenly from opposite edges. Width only preserves the aspect ratio.</p></details>
+<details><summary>Can I resize an entire Etsy collection?<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>Yes. Select multiple photos or a folder, check the framing for each thumbnail, then use Download ZIP to save all results at once.</p></details>
+    </section>
+    <!-- MONETIZATION_SLOT: adsense/affiliate -->
+  <section class="recommend"><h2>More tools</h2><div><article data-partner="Cloudflare"><strong>Cloudflare</strong><p>Host a portfolio</p></article><article data-partner="Shopify"><strong>Shopify</strong><p>Build a storefront</p></article><article data-partner="Canva"><strong>Canva</strong><p>Design social posts</p></article></div></section>
+  </main>
+  <footer class="wrap">© SnapBatch <a href="../about/">About</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a></footer>
+</body></html>

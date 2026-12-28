@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' blob: data:; style-src 'self'; connect-src 'none'; object-src 'none'; form-action 'none'">
+  
+  <title>Editor de imágenes por lotes | SnapBatch</title>
+  <meta name="description" content="Añade marcas de agua, ajusta el tamaño, comprime y convierte fotos sin salir de tu navegador.">
+  <link rel="canonical" href="https://linyuanhuang905-wq.github.io/snapbatch/es/">
+  <meta property="og:title" content="Editor de imágenes por lotes | SnapBatch">
+  <meta property="og:description" content="Añade marcas de agua, ajusta el tamaño, comprime y convierte fotos sin salir de tu navegador.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SnapBatch">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:image" content="https://linyuanhuang905-wq.github.io/snapbatch/assets/social.png">
+  <meta property="og:image:alt" content="SnapBatch">
+  <meta property="og:url" content="https://linyuanhuang905-wq.github.io/snapbatch/es/">
+  <link rel="alternate" hreflang="en" href="https://linyuanhuang905-wq.github.io/snapbatch/">
+  <link rel="alternate" hreflang="es" href="https://linyuanhuang905-wq.github.io/snapbatch/es/">
+  <link rel="alternate" hreflang="fr" href="https://linyuanhuang905-wq.github.io/snapbatch/fr/">
+  <link rel="alternate" hreflang="de" href="https://linyuanhuang905-wq.github.io/snapbatch/de/">
+  <link rel="alternate" hreflang="ja" href="https://linyuanhuang905-wq.github.io/snapbatch/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://linyuanhuang905-wq.github.io/snapbatch/">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SnapBatch — Editor de imágenes por lotes","description":"Añade marcas de agua, ajusta el tamaño, comprime y convierte fotos sin salir de tu navegador.","url":"https://linyuanhuang905-wq.github.io/snapbatch/es/","inLanguage":"es","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"es","mainEntity":[{"@type":"Question","name":"¿Qué formatos puedo usar?","acceptedAnswer":{"@type":"Answer","text":"Puedes añadir archivos JPG, PNG y WebP o elegir una carpeta. Las animaciones se exportan como imágenes fijas."}},{"@type":"Question","name":"¿Puedo combinar cambios?","acceptedAnswer":{"@type":"Answer","text":"Sí. Elige las dimensiones, aplica una marca de agua y ajusta la calidad en una sola operación."}},{"@type":"Question","name":"¿Dónde se procesan las fotos?","acceptedAnswer":{"@type":"Answer","text":"En tu navegador. Las imágenes y los nombres de archivo se quedan en tu dispositivo. Cuando la página termine de cargar, puedes desconectarte."}},{"@type":"Question","name":"¿Cómo guardo los resultados?","acceptedAnswer":{"@type":"Answer","text":"Selecciona una miniatura para descargar una imagen o guarda todo el lote en un ZIP. Los originales se conservan."}}]}</script>
+  <script defer src="../assets/jszip.min.js"></script>
+  <script defer src="../assets/processor.js"></script>
+  <script defer src="../assets/samples.js"></script>
+  <script defer src="../assets/app.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a class="brand" href="../es/"><img width="34" height="34" src="../assets/icon.svg" alt="">SnapBatch</a>
+    <nav><a href="#directory">Herramientas</a><a href="#faq">Preguntas</a></nav>
+    <span class="private"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3 4 6v5q0 7 8 10 8-3 8-10V6z M8.5 12l2.5 2.5 4.5-5"/></svg>Procesamiento local</span>
+    <details class="language"><summary aria-label="Idioma"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M3 12h18 M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18"/></svg>Español<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><a hreflang="en" lang="en" href="../">English</a><a hreflang="es" lang="es" href="../es/">Español</a><a hreflang="fr" lang="fr" href="../fr/">Français</a><a hreflang="de" lang="de" href="../de/">Deutsch</a><a hreflang="ja" lang="ja" href="../ja/">日本語</a></div></details>
+  </div></header>
+  <main class="wrap">
+    <div class="intro"><h1>Editor de imágenes por lotes</h1><p>Añade marcas de agua, ajusta el tamaño, comprime y convierte fotos sin salir de tu navegador.</p></div>
+    <div id="studio" class="studio" data-sizes='{"Shopify":[2048,2048],"Amazon":[1500,1500],"Etsy":[2000,2000],"Instagram":[1080,1350],"eBay":[1600,1600]}' data-preset='{"mark":"none","resize":"original","width":2048,"height":2048,"fit":"cover","format":"jpg","quality":90,"enableLimit":false,"limit":200,"rename":false,"prefix":"SKU_"}' data-ui="{&quot;studio&quot;:&quot;Editor&quot;,&quot;tools&quot;:&quot;Herramientas&quot;,&quot;faq&quot;:&quot;Preguntas&quot;,&quot;local&quot;:&quot;Procesamiento local&quot;,&quot;lang&quot;:&quot;Idioma&quot;,&quot;drop&quot;:&quot;Suelta tus imágenes aquí&quot;,&quot;support&quot;:&quot;JPG, PNG o WebP · Varios archivos&quot;,&quot;choose&quot;:&quot;Elegir imágenes&quot;,&quot;folder&quot;:&quot;Añadir carpeta&quot;,&quot;sample&quot;:&quot;Probar con 3 fotos&quot;,&quot;queue&quot;:&quot;Imágenes&quot;,&quot;empty&quot;:&quot;Tus imágenes aparecerán aquí&quot;,&quot;clear&quot;:&quot;Borrar todo&quot;,&quot;remove&quot;:&quot;Quitar&quot;,&quot;add&quot;:&quot;Añadir fotos&quot;,&quot;before&quot;:&quot;Antes&quot;,&quot;after&quot;:&quot;Después&quot;,&quot;save&quot;:&quot;Descargar imagen&quot;,&quot;settings&quot;:&quot;Ajustes de exportación&quot;,&quot;reset&quot;:&quot;Restablecer&quot;,&quot;resize&quot;:&quot;Tamaño&quot;,&quot;original&quot;:&quot;Original&quot;,&quot;custom&quot;:&quot;Personalizado&quot;,&quot;width&quot;:&quot;Ancho&quot;,&quot;height&quot;:&quot;Alto&quot;,&quot;fit&quot;:&quot;Ajuste&quot;,&quot;cover&quot;:&quot;Rellenar y recortar&quot;,&quot;contain&quot;:&quot;Ajustar con márgenes&quot;,&quot;widthOnly&quot;:&quot;Solo ancho&quot;,&quot;watermark&quot;:&quot;Marca de agua&quot;,&quot;none&quot;:&quot;Ninguna&quot;,&quot;tile&quot;:&quot;Texto diagonal&quot;,&quot;single&quot;:&quot;Texto único&quot;,&quot;logo&quot;:&quot;Logo PNG&quot;,&quot;text&quot;:&quot;Texto de la marca&quot;,&quot;color&quot;:&quot;Color del texto&quot;,&quot;position&quot;:&quot;Posición&quot;,&quot;size&quot;:&quot;Tamaño&quot;,&quot;opacity&quot;:&quot;Opacidad&quot;,&quot;format&quot;:&quot;Formato y calidad&quot;,&quot;quality&quot;:&quot;Calidad&quot;,&quot;limit&quot;:&quot;Tamaño máximo&quot;,&quot;unit&quot;:&quot;KB&quot;,&quot;lossless&quot;:&quot;PNG sin pérdida · Calidad y límite solo para JPG y WebP.&quot;,&quot;rename&quot;:&quot;Renombrar&quot;,&quot;keep&quot;:&quot;Conservar&quot;,&quot;number&quot;:&quot;Numerar archivos&quot;,&quot;prefix&quot;:&quot;Prefijo&quot;,&quot;start&quot;:&quot;Inicio&quot;,&quot;zip&quot;:&quot;Descargar ZIP&quot;,&quot;wait&quot;:&quot;Procesando…&quot;,&quot;fail&quot;:&quot;Error al procesar. Prueba un tamaño menor u otro formato.&quot;,&quot;bad&quot;:&quot;Revisa los ajustes. Usa medidas positivas hasta 16 384 px y 50 MP.&quot;,&quot;needsLogo&quot;:&quot;Elige un logo PNG.&quot;,&quot;skipped&quot;:&quot;Archivos omitidos&quot;,&quot;over&quot;:&quot;Supera el límite. Reduce el ancho o aumenta el límite.&quot;,&quot;related&quot;:&quot;Herramientas relacionadas&quot;,&quot;more&quot;:&quot;Más herramientas&quot;,&quot;privacy&quot;:&quot;Privacidad&quot;,&quot;terms&quot;:&quot;Condiciones&quot;,&quot;about&quot;:&quot;Acerca de&quot;}">
+    <div class="workspace card" id="workspace">
+      <input hidden id="files" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+      <input hidden id="folder" type="file" accept="image/png,image/jpeg,image/webp" webkitdirectory multiple>
+      <div class="drop" id="drop">
+        <div class="prints" aria-hidden="true"><img alt=""><img alt=""><img alt=""></div>
+        <h2>Suelta tus imágenes aquí</h2><p>JPG, PNG o WebP · Varios archivos</p>
+        <div class="buttons">
+          <button id="choose" class="primary"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5q0 2 2 2h12q2 0 2-2v-5"/></svg>Elegir imágenes</button>
+          <button id="pickFolder"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M3 7V5q0-1 1-1h5l2 3h9q1 0 1 2v9q0 2-2 2H5q-2 0-2-2zM3 10h18"/></svg>Añadir carpeta</button>
+        </div>
+        <button id="sample" class="plain sample"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M10 5q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8ZM18 2v6m-3-3h6"/></svg>Probar con 3 fotos</button>
+      </div>
+      <div id="preview" hidden>
+        <div class="toolbar">
+          <div class="toggle">
+            <button aria-pressed="false" id="before">Antes</button>
+            <button aria-pressed="true" id="after">Después</button>
+          </div>
+          <button class="compact" id="save"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 17v2q0 2 2 2h12q2 0 2-2v-2"/></svg>Descargar imagen</button>
+        </div>
+        <div class="stage">
+          <canvas id="canvas" aria-label="Después"></canvas>
+          <span role="status" id="notice" hidden></span>
+        </div>
+        <div class="meta"><span id="filename"></span><span id="metrics"></span></div>
+      </div>
+      <div class="queue">
+        <div class="queueTitle"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4h12q2 0 2 2v11q0 2-2 2H7q-2 0-2-2V6q0-2 2-2ZM2 8v11q0 3 3 3h11 M5 16l5-5 4 4 3-3 4 4M16 8a1 1 0 1 0 .01 0"/></svg><strong>Imágenes</strong><span id="count">0</span>
+          <button hidden id="add" class="plain" title="Añadir fotos"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>Añadir fotos</button>
+          <button hidden id="moreFolder" class="plain" aria-label="Añadir carpeta" title="Añadir carpeta"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M3 7V5q0-1 1-1h5l2 3h9q1 0 1 2v9q0 2-2 2H5q-2 0-2-2zM3 10h18"/></svg></button>
+          <button hidden id="clear" class="plain">Borrar todo</button>
+        </div>
+        <p id="empty">Tus imágenes aparecerán aquí</p><div id="thumbs" hidden></div>
+      </div>
+    </div>
+    <aside class="card settings">
+      <div class="settingsTitle"><h2>Ajustes de exportación</h2><button class="plain" id="reset"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 5v5h5 M4 10a8 8 0 1 1 .7 6"/></svg>Restablecer</button></div>
+      <fieldset id="controls">
+        <details class="panel" name="settings" >
+    <summary><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6 M14 10l7-7M3 21l7-7"/></svg><span>Tamaño</span><small id="resizeValue"></small><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="fields"><select id="resize" aria-label="Tamaño">
+          <option value="original">Original</option><option value="Shopify">Shopify · 2048 × 2048</option><option value="Amazon">Amazon · 1500 × 1500</option><option value="Etsy">Etsy · 2000 × 2000</option><option value="Instagram">Instagram · 1080 × 1350</option><option value="eBay">eBay · 1600 × 1600</option><option value="custom">Personalizado</option>
+          </select>
+          <div class="pair" id="dimensions" hidden><label>Ancho (px)<input type="number" id="width" min="1" max="16384" value="" required></label><label>Alto (px)<input type="number" id="height" min="1" max="16384" value="" required></label></div>
+          <select id="fit" aria-label="Ajuste"><option value="cover">Rellenar y recortar</option><option value="contain">Ajustar con márgenes</option><option value="width">Solo ancho</option></select></div>
+  </details>
+        <details class="panel" name="settings" >
+    <summary><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 17v-2q0-2 3-2h3v-2q0-1-1-3a3.5 3.5 0 1 1 6 0q-1 2-1 3v2h3q3 0 3 2v2zM5 21h14"/></svg><span>Marca de agua</span><small id="watermarkValue"></small><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="fields"><select id="mark" aria-label="Marca de agua"><option value="none">Ninguna</option><option value="tile">Texto diagonal</option><option value="single">Texto único</option><option value="logo">Logo PNG</option></select>
+          <div id="markText" class="pair"><input id="text" aria-label="Texto de la marca" placeholder="Texto de la marca" maxlength="90" required><input type="color" id="color" aria-label="Color del texto"></div>
+          <label id="logoUpload">Logo PNG<input id="logo" type="file" accept="image/png"></label>
+          <div class="position" id="position"><span>Posición</span>
+            <div class="grid"><input type="radio" name="position" value="0" aria-label="Posición 1"><input type="radio" name="position" value="1" aria-label="Posición 2"><input type="radio" name="position" value="2" aria-label="Posición 3"><input type="radio" name="position" value="3" aria-label="Posición 4"><input type="radio" name="position" value="4" aria-label="Posición 5"><input type="radio" name="position" value="5" aria-label="Posición 6"><input type="radio" name="position" value="6" aria-label="Posición 7"><input type="radio" name="position" value="7" aria-label="Posición 8"><input type="radio" name="position" value="8" aria-label="Posición 9"></div>
+          </div>
+          <div id="appearance"><label class="range">Tamaño<output for="size"></output>
+    <input type="range" id="size" min="1" max="40" value="7"></label><label class="range">Opacidad<output for="opacity"></output>
+    <input type="range" id="opacity" min="5" max="100" value="45"></label></div></div>
+  </details>
+        <details class="panel" name="settings" open>
+    <summary><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 7h3m4 0h9M4 17h9m4 0h3M11 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0"/></svg><span>Formato y calidad</span><small id="formatValue"></small><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="fields"><div class="formats"><label><input type="radio" name="format" value="jpg"><span>JPG</span></label><label><input type="radio" name="format" value="png"><span>PNG</span></label><label><input type="radio" name="format" value="webp"><span>WebP</span></label></div>
+          <p id="lossless" hidden>PNG sin pérdida · Calidad y límite solo para JPG y WebP.</p>
+          <label class="range">Calidad<output for="quality"></output>
+    <input type="range" id="quality" min="1" max="100" value="90"></label>
+          <div class="limitRow"><label><input id="enableLimit" type="checkbox">Tamaño máximo</label><div><input type="number" id="limit" min="1" max="999999" value="" required><label for="limit">KB</label></div></div></div>
+  </details>
+        <details class="panel" name="settings" >
+    <summary><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M20.5 6.5 8 19l-5 1 1-5L16.5 2.5q1-1 2 0l2 2q1 1 0 2ZM14 5l4 4M13 20h8"/></svg><span>Renombrar</span><small id="renameValue"></small><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="fields"><label><input type="checkbox" id="rename">Numerar archivos</label>
+          <div id="naming" class="pair"><label>Prefijo<input id="prefix" maxlength="80"></label><label>Inicio<input type="number" id="start" min="0" max="99999999" value="1" required></label></div></div>
+  </details>
+      </fieldset>
+      <div class="actions"><button id="zip" class="primary" disabled><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 17v2q0 2 2 2h12q2 0 2-2v-2"/></svg><span>Descargar ZIP</span></button></div>
+    </aside>
+    <p id="status" role="status" hidden></p>
+  </div>
+    <section id="directory"><h2>Herramientas</h2>
+    <div class="related"><a href="../es/bulk-watermark-photos/">Marcas de agua por lotes<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="../es/compress-image-to-200kb/">Comprime imágenes a menos de 200 KB<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="../es/bulk-png-to-webp/">Convierte PNG a WebP por lotes<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="../es/shopify-image-resizer/">Ajusta fotos para Shopify<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="../#directory">Herramientas · English <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+  </section>
+    <section id="faq"><h2>Cómo editar varias fotos a la vez</h2>
+      <details><summary>¿Qué formatos puedo usar?<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>Puedes añadir archivos JPG, PNG y WebP o elegir una carpeta. Las animaciones se exportan como imágenes fijas.</p></details>
+<details><summary>¿Puedo combinar cambios?<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>Sí. Elige las dimensiones, aplica una marca de agua y ajusta la calidad en una sola operación.</p></details>
+<details><summary>¿Dónde se procesan las fotos?<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>En tu navegador. Las imágenes y los nombres de archivo se quedan en tu dispositivo. Cuando la página termine de cargar, puedes desconectarte.</p></details>
+<details><summary>¿Cómo guardo los resultados?<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>Selecciona una miniatura para descargar una imagen o guarda todo el lote en un ZIP. Los originales se conservan.</p></details>
+    </section>
+    <!-- MONETIZATION_SLOT: adsense/affiliate -->
+  <section class="recommend"><h2>Más herramientas</h2><div><article data-partner="Cloudflare"><strong>Cloudflare</strong><p>Aloja tu portafolio</p></article><article data-partner="Shopify"><strong>Shopify</strong><p>Crea una tienda</p></article><article data-partner="Canva"><strong>Canva</strong><p>Diseña publicaciones</p></article></div></section>
+  </main>
+  <footer class="wrap">© SnapBatch <a href="../about/">Acerca de</a><a href="../privacy/">Privacidad</a><a href="../terms/">Condiciones</a></footer>
+</body></html>
